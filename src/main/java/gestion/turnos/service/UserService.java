@@ -64,12 +64,8 @@ public class UserService {
 	        );
 
 		 if (authentication.isAuthenticated()) {
-            String token = jwtService.generateToken(user.getUsername());
-            LoginResponseDto loginDto = new LoginResponseDto(
-            									usuario.getId().toString(),
-            									usuario.getUsername(),
-            									usuario.getRol().getId().toString(),
-            									token);
+            String token = jwtService.generateToken(usuario);
+            LoginResponseDto loginDto = new LoginResponseDto(token);
             return loginDto;
 		 } else {
             throw new UsernameNotFoundException("Solicitud de usuario inválida");

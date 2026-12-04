@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import gestion.turnos.model.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -22,9 +23,12 @@ public class JwtService {
 	public String SECRET;
 
     // Generate token with given user name
-    public String generateToken(String userName) {
+    public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
-        return createToken(claims, userName);
+        claims.put("id", user.getId());
+        claims.put("username", user.getUsername());
+        claims.put("rol", user.getRol().getId().toString());
+        return createToken(claims, user.getUsername());
     }
 
     // Create a JWT token with specified claims and subject (user name)

@@ -8,10 +8,7 @@ public class LoginResponseDto {
 
 	public LoginResponseDto(){}
 
-	public LoginResponseDto(String id, String username, String rol, String token) {
-		this.id = id;
-		this.username = username;
-		this.rol = rol;
+	public LoginResponseDto(String token) {
 		this.token = token;
 	}
 
