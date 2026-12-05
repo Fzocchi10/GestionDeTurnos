@@ -27,6 +27,10 @@ public class User {
 	@ManyToOne(fetch= FetchType.LAZY)
 	@JoinColumn(name="role_id",nullable= false)
 	private Role role;
+	
+	@Column
+	private Boolean status;
+	
 
 	public User() {}
 
@@ -54,8 +58,21 @@ public class User {
 		return role;
 	}
 
-
 	public void setRole(Role role) {
 		this.role = role;
 	}
+
+
+	public Boolean getStatus() {
+		return status;
+	}
+
+
+	public void setStatus(Boolean status) {
+		this.status = status;
+	}
+
+
+	
+	
 }

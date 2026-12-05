@@ -31,5 +31,8 @@ public class UserController {
 	public LoginResponseDto login(@RequestBody LoginDto user) {
 		return userService.login(user);
 	}
+	
+	@GetMapping("/getUser/{id}")
+	public UserDto
 }
 

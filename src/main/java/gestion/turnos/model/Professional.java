@@ -1,6 +1,8 @@
 package gestion.turnos.model;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -45,6 +47,9 @@ public class Professional {
 	
 	@OneToMany(mappedBy = "professional")
 	private Set<ProfessionalSpecialty> specialties = new HashSet<>();
+	
+	@OneToMany(mappedBy = "professional")
+	private List<OrganizationProfessional> organizations = new ArrayList<>();
 	
 	public Professional() {}
 

@@ -25,6 +25,10 @@ public class Availability {
     @JoinColumn(name = "professional_id", nullable = false)
 	private Professional professional;
 	
+	@ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
+	
 	@Column(nullable= false)
 	private LocalDate date;
 	
@@ -35,7 +39,7 @@ public class Availability {
 	private LocalTime end_time;
 	
 	@Column
-	private Integer  duracion_turno;
+	private Integer  slot_duration_minutes;
 	
 	public Availability() {};
 
@@ -79,12 +83,13 @@ public class Availability {
 		this.end_time = end_time;
 	}
 
-	public Integer getDuracion_turno() {
-		return duracion_turno;
+	public Integer getSlot_duration_minutes() {
+		return slot_duration_minutes;
 	}
 
-	public void setDuracion_turno(Integer duracion_turno) {
-		this.duracion_turno = duracion_turno;
-	};
+	public void setSlot_duration_minutes(Integer slot_duration_minutes) {
+		this.slot_duration_minutes = slot_duration_minutes;
+	}
+
 	
 }
