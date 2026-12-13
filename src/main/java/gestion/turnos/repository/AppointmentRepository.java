@@ -9,8 +9,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import gestion.turnos.model.Appointment;
-import gestion.turnos.model.Patient;
-import gestion.turnos.model.Professional;
 
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID>{
@@ -18,5 +16,4 @@ public interface AppointmentRepository extends JpaRepository<Appointment, UUID>{
 	List<Appointment> findByPatientIdAndOrganization(String patientId, String organizationId);
 	List<Appointment> findByProfessionalIdAndOrganizationId(String profesionalId, String organizartionId);
 	List<Appointment> findByAppointmentDateAndOrganizationId(LocalDate appointment_date, String organizationId);
-	
 }

@@ -134,6 +134,14 @@ public class Appointment {
 
 	public void setRegistration_date(LocalDateTime registration_date) {
 		this.registration_date = registration_date;
+	}
+
+	public Organization getOrganization() {
+		return organization;
+	}
+
+	public void setOrganization(Organization organization) {
+		this.organization = organization;
 	};
 	
 }
