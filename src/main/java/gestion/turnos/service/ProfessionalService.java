@@ -1,0 +1,65 @@
+package gestion.turnos.service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import gestion.turnos.model.Professional;
+import gestion.turnos.repository.ProfessionalRepository;
+
+@Service
+public class ProfessionalService {
+	
+	@Autowired
+	private ProfessionalRepository professionalRepository;
+
+	public Optional<Professional> getProfessional(UUID id) {
+		Optional<Professional> p = professionalRepository.findById(id);
+		return p;
+	}
+
+	public List<Professional> getProfessionalByLastname(String id, String organization) {
+		List<Professional> pLastname = professionalRepository.findByLastnameAndOrganizationId(id, organization);
+		return pLastname;
+	}
+
+	public String createProfessional(Professional professional) {
+		Professional p = new Professional();
+		p.setLastname(professional.getLastname());
+		p.setName(professional.getName());
+		p.setEmail(professional.getEmail());
+		p.setLicense_number(professional.getLicense_number());
+		p.setPhone(professional.getPhone());
+		
+		professionalRepository.save(p);
+		return ("Professional successfully registered");
+	}
+
+	public String modifyProfessional(Professional professional) {
+		Optional<Professional> p = professionalRepository.findById(professional.getId());
+		
+		if(!p.isPresent()){
+			return ("Professional not found");
+		}
+		
+		p.get().setLastname(professional.getLastname());
+		p.get().setName(professional.getName());
+		p.get().setEmail(professional.getEmail());
+		p.get().setLicense_number(professional.getLicense_number());
+		p.get().setPhone(professional.getPhone());
+		
+		professionalRepository.save(p.get());
+		
+		return("Professional successfully modified");
+	}
+
+	public String deleteProfessional(UUID id) {
+		professionalRepository.deleteById(id);
+		return ("Professional successfully deleted");
+	}
+	
+	
+}
