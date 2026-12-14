@@ -1,5 +1,7 @@
 package gestion.turnos.model;
 
+import java.util.UUID;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -16,9 +18,9 @@ public class User {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
-	private String id;
+	private UUID id;
 
-	@Column(length=50, nullable= false)
+	@Column(length=50, nullable= false, unique = true)
 	private String username;
 
 	@Column(length=255,nullable=false)
@@ -35,10 +37,10 @@ public class User {
 	public User() {}
 
 
-	public String getId() {
+	public UUID getId() {
 		return id;
 	}
-	public void setId(String id) {
+	public void setId(UUID id) {
 		this.id = id;
 	}
 	public String getUsername() {

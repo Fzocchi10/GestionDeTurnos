@@ -21,27 +21,28 @@ import gestion.turnos.service.AppointmentService;
 @RestController
 @RequestMapping("/appointment")
 public class AppointmentController {
+	
 	@Autowired
 	private AppointmentService appointmentService;
 	
 	@GetMapping("/{id}")
-	public Appointment getAppointment(@PathVariable String id) {
+	public Appointment getAppointment(@PathVariable UUID id) {
 		return appointmentService.getAppointment(id)
 				.orElseThrow(() -> new RuntimeException("Appointment not found"));
 	}
 	
 	@GetMapping("/{patient}/{organization}")
-	public List<Appointment> getAppointmentByPatient(@PathVariable String patient, @PathVariable String organization){
+	public List<Appointment> getAppointmentByPatient(@PathVariable UUID patient, @PathVariable UUID organization){
 		return appointmentService.getAppointmentByPatient(patient, organization);
 	}
 	
 	@GetMapping("/professional/{organization}")
-	public List<Appointment> getAppointmentByProfesional(@PathVariable String professional,@PathVariable String organization){
+	public List<Appointment> getAppointmentByProfesional(@PathVariable UUID professional,@PathVariable UUID organization){
 		return appointmentService.getAppointmentByProfessional(professional,organization);
 	}
 	
 	@GetMapping("/{date}/{organization}")
-	public List<Appointment> getAppointmentByDate(@PathVariable LocalDate date, @PathVariable String organization){
+	public List<Appointment> getAppointmentByDate(@PathVariable LocalDate date, @PathVariable UUID organization){
 		return appointmentService.getAppointmentByDate(date, organization);
 	}
 	

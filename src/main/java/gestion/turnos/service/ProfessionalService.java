@@ -8,32 +8,45 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import gestion.turnos.model.Professional;
+import gestion.turnos.model.User;
 import gestion.turnos.repository.ProfessionalRepository;
+import gestion.turnos.repository.UserRepository;
+import jakarta.transaction.Transactional;
 
 @Service
 public class ProfessionalService {
 	
 	@Autowired
 	private ProfessionalRepository professionalRepository;
-
+	
+	@Autowired
+	private UserRepository userRepository;
+	
 	public Optional<Professional> getProfessional(UUID id) {
 		Optional<Professional> p = professionalRepository.findById(id);
 		return p;
 	}
 
-	public List<Professional> getProfessionalByLastname(String id, String organization) {
-		List<Professional> pLastname = professionalRepository.findByLastnameAndOrganizationId(id, organization);
+	public List<Professional> getProfessionalByLastname(String lastname, UUID organization) {
+		List<Professional> pLastname = professionalRepository.findByLastnameAndOrganizationId(lastname, organization);
 		return pLastname;
 	}
-
+	
+	@Transactional
 	public String createProfessional(Professional professional) {
+		Optional<User> u = userRepository.findById(professional.getUser().getId());
+		
+		if(!u.isPresent()) {
+			return "User does not exist";
+		}
+		
 		Professional p = new Professional();
 		p.setLastname(professional.getLastname());
 		p.setName(professional.getName());
 		p.setEmail(professional.getEmail());
 		p.setLicense_number(professional.getLicense_number());
 		p.setPhone(professional.getPhone());
-		
+		p.setUser(u.get());
 		professionalRepository.save(p);
 		return ("Professional successfully registered");
 	}

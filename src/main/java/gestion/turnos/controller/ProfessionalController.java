@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import gestion.turnos.model.Appointment;
 import gestion.turnos.model.Professional;
 import gestion.turnos.service.ProfessionalService;
 
@@ -31,9 +30,8 @@ public class ProfessionalController {
 	}
 	
 	@GetMapping("/{lastname}/{organization}")
-	public List<Professional> getProfessionalByLastname(@PathVariable String lastname,@PathVariable String organization ) {
+	public List<Professional> getProfessionalByLastname(@PathVariable String lastname,@PathVariable UUID organization ) {
 		return professionalService.getProfessionalByLastname(lastname, organization);
-				.orElseThrow(() -> new RuntimeException("Professional not found"));
 	}
 	
 	@PostMapping()

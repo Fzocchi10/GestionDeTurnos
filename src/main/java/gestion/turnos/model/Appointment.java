@@ -3,6 +3,7 @@ package gestion.turnos.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.UUID;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +20,7 @@ import jakarta.persistence.Table;
 public class Appointment {
 	@Id
 	@GeneratedValue(strategy = GenerationType.UUID)
-	private String id;
+	private UUID id;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", nullable = false)
@@ -45,22 +46,22 @@ public class Appointment {
 	@Column
 	private LocalTime end_time;;
 	
-	@Column(nullable= false)
-	private Boolean status;
+	@Column(length=20, nullable= false)
+	private String status;
 	
 	@Column(length=200,nullable= false)
 	private String reason;
 	
-	@Column(nullable= false)
-	private LocalDateTime registration_date;
+	@Column(name = "registration_date")
+	private LocalDateTime registrationDate;
 	
 	public Appointment() {}
 
-	public String getId() {
+	public UUID getId() {
 		return id;
 	}
 
-	public void setId(String id) {
+	public void setId(UUID id) {
 		this.id = id;
 	}
 
@@ -112,11 +113,11 @@ public class Appointment {
 		this.end_time = end_time;
 	}
 
-	public Boolean getStatus() {
+	public String getStatus() {
 		return status;
 	}
 
-	public void setStatus(Boolean status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
 
@@ -128,12 +129,13 @@ public class Appointment {
 		this.reason = reason;
 	}
 
-	public LocalDateTime getRegistration_date() {
-		return registration_date;
+
+	public LocalDateTime getRegistrationDate() {
+		return registrationDate;
 	}
 
-	public void setRegistration_date(LocalDateTime registration_date) {
-		this.registration_date = registration_date;
+	public void setRegistrationDate(LocalDateTime registrationDate) {
+		this.registrationDate = registrationDate;
 	}
 
 	public Organization getOrganization() {

@@ -20,26 +20,26 @@ public class AppointmentService {
 	private AppointmentRepository appointmentRepository;
 	
 	@Transactional
-	public Optional<Appointment> getAppointment(String id) {
+	public Optional<Appointment> getAppointment(UUID id) {
 		Optional<Appointment> appointment = appointmentRepository.findById(id);
 		return appointment;
 	}
 	
 	@Transactional
-	public List<Appointment> getAppointmentByPatient(String idPatient,String organization) {
-		List<Appointment> appointmentByPatient = appointmentRepository.findByPatientIdAndOrganization(idPatient, organization);
+	public List<Appointment> getAppointmentByPatient(UUID idPatient,UUID organization) {
+		List<Appointment> appointmentByPatient = appointmentRepository.findByPatientIdAndOrganization_Id(idPatient, organization);
 		return appointmentByPatient;
 	}
 	
 	@Transactional
-	public List<Appointment> getAppointmentByProfessional(String idProfessional, String organization) {
-		List<Appointment> appointmentByProfessional = appointmentRepository.findByProfessionalIdAndOrganizationId(idProfessional, organization);
+	public List<Appointment> getAppointmentByProfessional(UUID idProfessional, UUID organization) {
+		List<Appointment> appointmentByProfessional = appointmentRepository.findByProfessionalIdAndOrganization_Id(idProfessional, organization);
 		return appointmentByProfessional;
 	}
 	
 	@Transactional
-	public List<Appointment> getAppointmentByDate(LocalDate date, String organization) {
-		List<Appointment> appointmentByDate = appointmentRepository.findByAppointmentDateAndOrganizationId(date, organization);
+	public List<Appointment> getAppointmentByDate(LocalDate date, UUID organization) {
+		List<Appointment> appointmentByDate = appointmentRepository.findByAppointment_DateAndOrganization_Id(date, organization);
 		return appointmentByDate;
 	}
 	
@@ -68,7 +68,7 @@ public class AppointmentService {
 	
 	@Transactional
 	public String deleteAppointment(UUID id) {
-		appointmentRepository.deleteById(id);
+		appointmentRepository.deleteById(id);;
 		return ("Appointment successfully deleted");
 	}
 	

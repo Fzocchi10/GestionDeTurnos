@@ -12,8 +12,8 @@ import gestion.turnos.model.Appointment;
 
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID>{
-	Optional<Appointment> findById(String id);
-	List<Appointment> findByPatientIdAndOrganization(String patientId, String organizationId);
-	List<Appointment> findByProfessionalIdAndOrganizationId(String profesionalId, String organizartionId);
-	List<Appointment> findByAppointmentDateAndOrganizationId(LocalDate appointment_date, String organizationId);
+	Optional<Appointment> findById(UUID uuid);
+	List<Appointment> findByPatientIdAndOrganization_Id(UUID patientId, UUID organizationId);
+	List<Appointment> findByProfessionalIdAndOrganization_Id(UUID profesionalId, UUID organizartionId);
+	List<Appointment> findByAppointment_DateAndOrganization_Id(LocalDate appointment_date, UUID organizationId);
 }
