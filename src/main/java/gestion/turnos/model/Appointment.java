@@ -34,8 +34,8 @@ public class Appointment {
     @JoinColumn(name = "organization_id", nullable = false)
     private Organization organization;
 	
-	@Column(nullable= false)
-	private LocalDate appointment_date;
+	@Column(nullable= false, name = "appointment_date")
+	private LocalDate appointmentDate;
 	
 	@Column(length=80,nullable= false)
 	private String name;
@@ -81,12 +81,12 @@ public class Appointment {
 		this.professional = professional;
 	}
 
-	public LocalDate getAppointment_date() {
-		return appointment_date;
+	public LocalDate getAppointmentDate() {
+		return appointmentDate;
 	}
 
-	public void setAppointment_date(LocalDate appointment_date) {
-		this.appointment_date = appointment_date;
+	public void setAppointmentDate(LocalDate appointment_date) {
+		this.appointmentDate = appointment_date;
 	}
 
 	public String getName() {

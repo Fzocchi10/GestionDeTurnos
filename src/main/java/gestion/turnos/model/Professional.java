@@ -31,8 +31,8 @@ public class Professional {
 	@Column(length=80,nullable= false)
 	private String lastname;
 	
-	@Column(length=80,nullable= false)
-	private String license_number;
+	@Column(length=80,nullable= false, name = "license_number")
+	private String licenseNumber;
 	
 	@Column(length=80,nullable= false)
 	private String phone;
@@ -79,12 +79,12 @@ public class Professional {
 		this.lastname = lastname;
 	}
 
-	public String getLicense_number() {
-		return license_number;
+	public String getLicenseNumber() {
+		return licenseNumber;
 	}
 
-	public void setLicense_number(String license_number) {
-		this.license_number = license_number;
+	public void setLicenseNumber(String license_number) {
+		this.licenseNumber = license_number;
 	}
 
 	public String getPhone() {

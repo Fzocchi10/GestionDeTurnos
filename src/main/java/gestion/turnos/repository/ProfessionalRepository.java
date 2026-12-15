@@ -14,6 +14,9 @@ import gestion.turnos.model.Professional;
 public interface  ProfessionalRepository extends JpaRepository<Professional, UUID>{
 	
 	Optional<Professional> findById(UUID id);
-	List<Professional> findByLastnameAndOrganizationId(String lastname, UUID organizationId);
-	List<Professional> findByOrganizationId(UUID organizationId);
+	List<Professional> findDistinctByOrganizations_Organization_Id(UUID organizationId);
+	List<Professional> findDistinctByOrganizations_Organization_IdAndLastnameContainingIgnoreCase(
+		    UUID organizationId,
+		    String lastname
+		);
 }

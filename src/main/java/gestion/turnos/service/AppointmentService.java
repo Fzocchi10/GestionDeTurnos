@@ -27,19 +27,19 @@ public class AppointmentService {
 	
 	@Transactional
 	public List<Appointment> getAppointmentByPatient(UUID idPatient,UUID organization) {
-		List<Appointment> appointmentByPatient = appointmentRepository.findByPatientIdAndOrganization_Id(idPatient, organization);
+		List<Appointment> appointmentByPatient = appointmentRepository.findByPatient_IdAndOrganization_Id(idPatient, organization);
 		return appointmentByPatient;
 	}
 	
 	@Transactional
 	public List<Appointment> getAppointmentByProfessional(UUID idProfessional, UUID organization) {
-		List<Appointment> appointmentByProfessional = appointmentRepository.findByProfessionalIdAndOrganization_Id(idProfessional, organization);
+		List<Appointment> appointmentByProfessional = appointmentRepository.findByProfessional_IdAndOrganization_Id(idProfessional, organization);
 		return appointmentByProfessional;
 	}
 	
 	@Transactional
 	public List<Appointment> getAppointmentByDate(LocalDate date, UUID organization) {
-		List<Appointment> appointmentByDate = appointmentRepository.findByAppointment_DateAndOrganization_Id(date, organization);
+		List<Appointment> appointmentByDate = appointmentRepository.findByAppointmentDateAndOrganization_Id(date, organization);
 		return appointmentByDate;
 	}
 	
@@ -54,10 +54,10 @@ public class AppointmentService {
 		a.get().setPatient(appointment.getPatient());
 		a.get().setProfessional(appointment.getProfessional());
 		a.get().setOrganization(appointment.getOrganization());
-		a.get().setAppointment_date(appointment.getAppointment_date());
+		a.get().setAppointmentDate(appointment.getAppointmentDate());
 		a.get().setStart_time(appointment.getStart_time());
 		a.get().setEnd_time(appointment.getEnd_time());
-		a.get().setRegistration_date(LocalDateTime.now());
+		a.get().setRegistrationDate(LocalDateTime.now());
 		
 		appointmentRepository.save(a.get());
 		
@@ -78,10 +78,10 @@ public class AppointmentService {
 		a.setPatient(appointment.getPatient());
 		a.setProfessional(appointment.getProfessional());
 		a.setOrganization(appointment.getOrganization());
-		a.setAppointment_date(appointment.getAppointment_date());
+		a.setAppointmentDate(appointment.getAppointmentDate());
 		a.setStart_time(appointment.getStart_time());
 		a.setEnd_time(appointment.getEnd_time());
-		a.setRegistration_date(LocalDateTime.now());
+		a.setRegistrationDate(LocalDateTime.now());
 		
 		appointmentRepository.save(a);
 		return ("Appointment successfully registered");

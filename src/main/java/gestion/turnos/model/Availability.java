@@ -32,14 +32,14 @@ public class Availability {
 	@Column(nullable= false)
 	private LocalDate date;
 	
-	@Column
-	private LocalTime start_time;
+	@Column(name="start_time")
+	private LocalTime startTime;
 	
-	@Column
-	private LocalTime end_time;
+	@Column(name="end_time")
+	private LocalTime endTime;
 	
-	@Column
-	private Integer  slot_duration_minutes;
+	@Column(name="slot_duration_minutes")
+	private Integer  slotDurationMinutes;
 	
 	public Availability() {};
 
@@ -67,28 +67,28 @@ public class Availability {
 		this.date = date;
 	}
 
-	public LocalTime getStart_time() {
-		return start_time;
+	public LocalTime getStartTime() {
+		return startTime;
 	}
 
-	public void setStart_time(LocalTime start_time) {
-		this.start_time = start_time;
+	public void setStartTime(LocalTime start_time) {
+		this.startTime = start_time;
 	}
 
-	public LocalTime getEnd_time() {
-		return end_time;
+	public LocalTime getEndTime() {
+		return endTime;
 	}
 
-	public void setEnd_time(LocalTime end_time) {
-		this.end_time = end_time;
+	public void setEndTime(LocalTime end_time) {
+		this.endTime = end_time;
 	}
 
-	public Integer getSlot_duration_minutes() {
-		return slot_duration_minutes;
+	public Integer getSlotDurationMinutes() {
+		return slotDurationMinutes;
 	}
 
-	public void setSlot_duration_minutes(Integer slot_duration_minutes) {
-		this.slot_duration_minutes = slot_duration_minutes;
+	public void setSlotDurationMinutes(Integer slot_duration_minutes) {
+		this.slotDurationMinutes = slot_duration_minutes;
 	}
 
 	

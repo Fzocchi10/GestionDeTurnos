@@ -28,7 +28,12 @@ public class ProfessionalService {
 	}
 
 	public List<Professional> getProfessionalByLastname(String lastname, UUID organization) {
-		List<Professional> pLastname = professionalRepository.findByLastnameAndOrganizationId(lastname, organization);
+		List<Professional> pLastname = professionalRepository.findDistinctByOrganizations_Organization_IdAndLastnameContainingIgnoreCase(organization, lastname);
+		return pLastname;
+	}
+	
+	public List<Professional> getProfessionalByOrganization(UUID organization) {
+		List<Professional> pLastname = professionalRepository.findDistinctByOrganizations_Organization_Id(organization);
 		return pLastname;
 	}
 	
@@ -44,7 +49,7 @@ public class ProfessionalService {
 		p.setLastname(professional.getLastname());
 		p.setName(professional.getName());
 		p.setEmail(professional.getEmail());
-		p.setLicense_number(professional.getLicense_number());
+		p.setLicenseNumber(professional.getLicenseNumber());
 		p.setPhone(professional.getPhone());
 		p.setUser(u.get());
 		professionalRepository.save(p);
@@ -61,7 +66,7 @@ public class ProfessionalService {
 		p.get().setLastname(professional.getLastname());
 		p.get().setName(professional.getName());
 		p.get().setEmail(professional.getEmail());
-		p.get().setLicense_number(professional.getLicense_number());
+		p.get().setLicenseNumber(professional.getLicenseNumber());
 		p.get().setPhone(professional.getPhone());
 		
 		professionalRepository.save(p.get());

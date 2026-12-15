@@ -28,11 +28,11 @@ public class Patient {
 	@Column(length=50,nullable= false)
 	private String lastname;
 	
-	@Column(length=20,nullable= false)
-	private String national_id;
+	@Column(length=20,nullable= false, name = "national_id")
+	private String nationalId;
 	
-	@Column(nullable= false)
-	private LocalDate birth_date;
+	@Column(nullable= false, name ="birth_date")
+	private LocalDate birthDate;
 	
 	@Column(length=100,nullable= false)
 	private String address;
@@ -40,14 +40,14 @@ public class Patient {
 	@Column(length=100,nullable= false)
 	private String city;
 	
-	@Column(length=80,nullable= false)
-	private String health_insurance;
+	@Column(length=80,nullable= false, name = "health_insurance")
+	private String healthInsurance;
 	
-	@Column(length=80,nullable= false)
-	private String insurance_member_number;
+	@Column(length=80,nullable= false, name = "insurance_member_number")
+	private String insuranceMemberNumber;
 	
-	@Column(nullable= false)
-	private LocalDate registration_date;
+	@Column(nullable= false, name = "registration_date")
+	private LocalDate registrationDate;
 	
 	@Column(nullable= false)
 	private Boolean status;
@@ -58,7 +58,7 @@ public class Patient {
 	
 	@PrePersist
 	public void prePersist() {
-		registration_date = LocalDate.now();
+		registrationDate = LocalDate.now();
 	}
 	
 	public Patient() {};
@@ -88,20 +88,20 @@ public class Patient {
 		this.lastname = lastname;
 	}
 
-	public String getNational_id() {
-		return national_id;
+	public String getNationalId() {
+		return nationalId;
 	}
 
-	public void setNational_id(String national_id) {
-		this.national_id = national_id;
+	public void setNationalId(String national_id) {
+		this.nationalId = national_id;
 	}
 
-	public LocalDate getBirth_date() {
-		return birth_date;
+	public LocalDate getBirthDate() {
+		return birthDate;
 	}
 
-	public void setBirth_date(LocalDate birth_date) {
-		this.birth_date = birth_date;
+	public void setBirthDate(LocalDate birth_date) {
+		this.birthDate = birth_date;
 	}
 
 	public String getAddress() {
@@ -120,28 +120,28 @@ public class Patient {
 		this.city = city;
 	}
 
-	public String getHealth_insurance() {
-		return health_insurance;
+	public String getHealthInsurance() {
+		return healthInsurance;
 	}
 
-	public void setHealth_insurance(String health_insurance) {
-		this.health_insurance = health_insurance;
+	public void setHealthInsurance(String health_insurance) {
+		this.healthInsurance = health_insurance;
 	}
 
-	public String getInsurance_member_number() {
-		return insurance_member_number;
+	public String getInsuranceMemberNumber() {
+		return insuranceMemberNumber;
 	}
 
-	public void setInsurance_member_number(String insurance_member_number) {
-		this.insurance_member_number = insurance_member_number;
+	public void setInsuranceMemberNumber(String insurance_member_number) {
+		this.insuranceMemberNumber = insurance_member_number;
 	}
 
-	public LocalDate getRegistration_date() {
-		return registration_date;
+	public LocalDate getRegistrationDate() {
+		return registrationDate;
 	}
 
-	public void setRegistration_date(LocalDate registration_date) {
-		this.registration_date = registration_date;
+	public void setRegistrationDate(LocalDate registration_date) {
+		this.registrationDate = registration_date;
 	}
 
 	public Boolean getStatus() {

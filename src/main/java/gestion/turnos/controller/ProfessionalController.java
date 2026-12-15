@@ -29,6 +29,11 @@ public class ProfessionalController {
 				.orElseThrow(() -> new RuntimeException("Professional not found"));
 	}
 	
+	@GetMapping("/{organization}")
+	public List<Professional> getProfessionalByOrganization(@PathVariable UUID organization ) {
+		return professionalService.getProfessionalByOrganization(organization);
+	}
+	
 	@GetMapping("/{lastname}/{organization}")
 	public List<Professional> getProfessionalByLastname(@PathVariable String lastname,@PathVariable UUID organization ) {
 		return professionalService.getProfessionalByLastname(lastname, organization);
