@@ -91,5 +91,13 @@ public class Availability {
 		this.slotDurationMinutes = slot_duration_minutes;
 	}
 
+	public Organization getOrganization() {
+		return organization;
+	}
+
+	public void setOrganization(Organization organization) {
+		this.organization = organization;
+	}
+
 	
 }

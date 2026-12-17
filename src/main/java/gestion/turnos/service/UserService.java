@@ -78,7 +78,14 @@ public class UserService {
 		 }
 
 	}
-
+	
+	@Transactional(readOnly=true)
+	public User getUserByUsername(String username){
+		return userRepository.findByUsername(username).orElse(null);
+		 
+	}
+	
+	@Transactional(readOnly=true)
 	public Optional<User> getUser(UUID id) {
 		Optional<User> user = userRepository.findById(id);
 		return user;

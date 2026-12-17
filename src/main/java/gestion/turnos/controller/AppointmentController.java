@@ -41,7 +41,7 @@ public class AppointmentController {
 		return appointmentService.getAppointmentByProfessional(professional,organization);
 	}
 	
-	@GetMapping("/{date}/{organization}")
+	@GetMapping("/date/{date}/{organization}")
 	public List<Appointment> getAppointmentByDate(@PathVariable LocalDate date, @PathVariable UUID organization){
 		return appointmentService.getAppointmentByDate(date, organization);
 	}
@@ -56,7 +56,7 @@ public class AppointmentController {
 		return appointmentService.modifyAppointment(appointment);
 	}
 	
-	@DeleteMapping("/id")
+	@DeleteMapping("/{id}")
 	public String deleteAppointment(@PathVariable UUID id) {
 		return appointmentService.deleteAppointment(id);
 	}

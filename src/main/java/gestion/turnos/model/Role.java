@@ -39,7 +39,7 @@ public class Role {
 	public String getDescription() {
 		return description;
 	}
-	public void setDescritcion(String description) {
+	public void setDescription(String description) {
 		this.description = description;
 	}
 

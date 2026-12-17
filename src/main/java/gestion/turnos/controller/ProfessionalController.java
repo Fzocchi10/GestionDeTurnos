@@ -29,7 +29,7 @@ public class ProfessionalController {
 				.orElseThrow(() -> new RuntimeException("Professional not found"));
 	}
 	
-	@GetMapping("/{organization}")
+	@GetMapping("/organization/{organization}")
 	public List<Professional> getProfessionalByOrganization(@PathVariable UUID organization ) {
 		return professionalService.getProfessionalByOrganization(organization);
 	}
@@ -49,7 +49,7 @@ public class ProfessionalController {
 		return professionalService.modifyProfessional(professional);
 	}
 	
-	@DeleteMapping("/id")
+	@DeleteMapping("/{id}")
 	public String deleteProfessional(@PathVariable UUID id) {
 		return professionalService.deleteProfessional(id);
 	}
