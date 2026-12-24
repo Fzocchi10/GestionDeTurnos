@@ -38,21 +38,14 @@ public class UserService {
 	@Autowired
     private AuthenticationManager authenticationManager;
 
-	public String createUser(LoginDto user) {
-		boolean existsEmail = this.existsByEmail(user.getUsername());
-
-		if(existsEmail) {
-			return ("Email is already registered");
-		} else {
-			Role rolUser = roleRepository.findByName("PATIENT");
-			User newUser = new User();
-			newUser.setUsername(user.getUsername());
-			newUser.setPassword(encoder.encode(user.getPassword()));
-			newUser.setStatus(true);
-			newUser.setRole(rolUser);
-			userRepository.save(newUser);
-			return("User registered successfully");
-		}
+	public User createUser(LoginDto user) {
+		Role rolUser = roleRepository.findByName(user.getRole());
+		User newUser = new User();
+		newUser.setUsername(user.getUsername());
+		newUser.setPassword(encoder.encode(user.getPassword()));
+		newUser.setStatus(true);
+		newUser.setRole(rolUser);
+		return userRepository.save(newUser);
 
 	}
 

@@ -9,8 +9,28 @@ public class OrganizationDto {
 	private String businessType;
 	private Boolean status;
 	private LocalDateTime registrationDate;
+	private String username;
+	private String password;
+	private String role;
 
-	public OrganizationDto() {}
+	public OrganizationDto() {};
+	
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
 
 	public UUID getId() {
 		return id;
@@ -51,4 +71,14 @@ public class OrganizationDto {
 	public void setRegistrationDate(LocalDateTime registrationDate) {
 		this.registrationDate = registrationDate;
 	}
+
+	public String getRole() {
+		return role;
+	}
+
+	public void setRole(String role) {
+		this.role = role;
+	}
+	
+	
 }

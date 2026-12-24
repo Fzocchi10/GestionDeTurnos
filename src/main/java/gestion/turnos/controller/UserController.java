@@ -31,7 +31,7 @@ public class UserController {
 	*/
 
 	@PostMapping("/register")
-    public String registerUser(@RequestBody LoginDto user) {
+    public User registerUser(@RequestBody LoginDto user) {
         return userService.createUser(user);
     }
 
